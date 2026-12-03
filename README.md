@@ -1,0 +1,23 @@
+# 동서대 캠퍼스 3D 안내 (비공식)
+
+주례캠퍼스 3D 지도 + 건물별 소식(공지 · 공모전 · 광고 · 일정) + 회원가입 / 관리자 페이지.
+
+## 실행
+`실행.bat` 더블클릭 (또는 `python server.py`) → http://localhost:8123/
+
+- 관리자 페이지: 지도 왼쪽 위 **관리자** 버튼 또는 http://localhost:8123/admin.html
+- 처음 실행하면 관리자 계정 `admin` / `1234` 가 만들어짐 (예시 게시물 12개 포함)
+- 필요한 것: Python 3 (추가 설치 없음)
+
+## 파일
+| 파일 | 내용 |
+|---|---|
+| `server.py` | 서버 (정적 파일, 회원가입/로그인, 게시물 API, SQLite) |
+| `index.html`, `app.js` | 3D 지도 (Three.js) · 건물 클릭 시 소식/일정/강의/편의시설 |
+| `admin.html`, `admin.js` | 관리자: 건물 클릭 → 게시물 올리기/삭제 |
+| `auth.js` | 로그인 · 회원가입 창 |
+| `facilities.js` | 편의시설 (학교 홈페이지 기준) |
+| `academic.js` | 강의 예시 데이터 |
+| `data/campus.json` | 건물 모양 (© OpenStreetMap contributors) |
+
+`db/`(회원·게시물), `uploads/`(포스터 이미지)는 실행 중 생기며 저장소에 올리지 않음.

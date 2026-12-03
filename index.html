@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>동서대 캠퍼스 3D 안내</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header class="panel-head">
+        <div class="brand">
+          <span class="brand-mark">DSU</span>
+          <div>
+            <h1>동서대학교 캠퍼스 안내</h1>
+            <p class="sub">주례캠퍼스 3D 지도 · 편의시설 찾기 <span class="unofficial">비공식</span></p>
+          </div>
+        </div>
+        <div id="userBox" class="user-box"></div>
+      </header>
+
+      <section id="listView">
+        <div class="search">
+          <input id="search" type="search" placeholder="시설 또는 건물 검색 (예: 카페, ATM, 스튜던트플라자)" autocomplete="off" />
+        </div>
+        <div id="chips" class="chips" role="toolbar" aria-label="분류"></div>
+        <div id="list" class="list"></div>
+      </section>
+
+      <section id="detailView" hidden>
+        <button id="backBtn" class="back" type="button">← 목록으로</button>
+        <div id="detail"></div>
+      </section>
+
+      <footer class="panel-foot">
+        <p id="sourceNote"></p>
+        <p>건물 위치·모양: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.
+          건물 높이는 층수 정보로 추정했고(정보가 없으면 5층으로 가정), 캠퍼스 경사 지형은 반영하지 않았습니다.</p>
+      </footer>
+    </aside>
+
+    <main id="stage">
+      <div id="canvasWrap"></div>
+      <div class="toolbar">
+        <button id="resetView" type="button">처음 시점</button>
+        <button id="topView" type="button">위에서 보기</button>
+        <button id="toggleLabels" type="button" aria-pressed="true">건물 이름</button>
+      </div>
+      <div id="compass" class="compass" title="북쪽"><span>N</span></div>
+      <div class="hint">드래그: 회전 · 우클릭 드래그: 이동 · 휠: 확대/축소 · 건물 클릭: 소식·일정 보기</div>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="loading" class="loading">3D 캠퍼스 불러오는 중…</div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

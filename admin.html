@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>캠퍼스 관리자</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin">
+  <header class="admin-head">
+    <div class="brand">
+      <span class="brand-mark">DSU</span>
+      <div>
+        <h1>캠퍼스 관리자</h1>
+        <p class="sub">건물을 눌러 공지 · 공모전 · 광고 · 일정을 올리세요</p>
+      </div>
+    </div>
+    <div class="admin-actions">
+      <a class="btn-ghost sm" href="./">← 지도로</a>
+      <div id="userBox" class="user-box"></div>
+    </div>
+  </header>
+
+  <div id="locked" class="locked" hidden>
+    <div class="gate">
+      <p id="lockMsg">관리자 계정으로 로그인하세요.</p>
+      <button type="button" class="btn-primary" id="loginBtn">로그인</button>
+    </div>
+  </div>
+
+  <main id="adminMain" class="admin-main" hidden>
+    <section class="map-card">
+      <div class="map-top">
+        <button type="button" class="btn-ghost sm" id="allBtn">캠퍼스 전체에 올리기</button>
+        <span class="map-legend"><i class="lg has"></i>게시물 있음 <i class="lg sel"></i>선택</span>
+      </div>
+      <svg id="map" role="img" aria-label="캠퍼스 건물 지도"></svg>
+    </section>
+
+    <section class="side">
+      <h2 id="bTitle">건물을 선택하세요</h2>
+      <form id="postForm" class="admin-form" hidden>
+        <div class="row">
+          <label>종류
+            <select name="type">
+              <option>공모전</option><option>광고</option><option>공지</option><option>일정</option>
+            </select>
+          </label>
+          <label class="grow">제목<input name="title" maxlength="100" required placeholder="예: 교내 SW 해커톤 참가자 모집"></label>
+        </div>
+        <label>내용 <span class="opt">(선택)</span><textarea name="body" rows="3" maxlength="2000" placeholder="상금, 신청 방법, 장소 등"></textarea></label>
+        <div class="row">
+          <label class="grow">시작일<input name="start" type="date"></label>
+          <label class="grow">종료일 (마감)<input name="end" type="date"></label>
+        </div>
+        <label>링크 <span class="opt">(선택)</span><input name="link" placeholder="https://..."></label>
+        <label>포스터 이미지 <span class="opt">(선택, 3MB 이하)</span><input name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+        <img id="preview" class="preview" alt="" hidden>
+        <p class="auth-err" id="formErr" role="alert"></p>
+        <button type="submit" class="btn-primary">올리기</button>
+      </form>
+      <h3 class="list-title" id="listTitle" hidden>올라간 게시물</h3>
+      <div id="posts"></div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
