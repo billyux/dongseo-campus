@@ -224,4 +224,14 @@ if __name__ == '__main__':
     init()
     print(f'  캠퍼스 지도:  http://localhost:{PORT}/')
     print(f'  관리자 페이지: http://localhost:{PORT}/admin.html')
+    # 브라우저에 따라 localhost 가 IPv4(127.0.0.1) 또는 IPv6(::1)로 연결되므로 둘 다 엶 (내 PC에서만 접속 가능)
+    import socket, threading
+
+    class V6(ThreadingHTTPServer):
+        address_family = socket.AF_INET6
+    try:
+        v6 = V6(('::1', PORT), Handler)
+        threading.Thread(target=v6.serve_forever, daemon=True).start()
+    except OSError:
+        pass
     ThreadingHTTPServer(('127.0.0.1', PORT), Handler).serve_forever()
