@@ -683,7 +683,7 @@ $('loading').classList.add('done');
 onUser((u) => {
   const box = $('userBox');
   box.innerHTML = u
-    ? `<span class="who">${esc(u.name)}님</span><a class="btn-primary sm" href="portfolio.html">포트폴리오</a><a class="btn-ghost sm" href="admin.html">관리자</a><button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>`
+    ? `<span class="who">${esc(u.name)}님</span><a class="btn-primary sm" href="portfolio.html">포트폴리오</a>${u.role === 'admin' ? '<a class="btn-ghost sm" href="admin.html">관리자</a>' : ''}<button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>`
     : '<a class="btn-ghost sm" href="admin.html">관리자</a><button type="button" class="btn-ghost sm" data-act="login">로그인</button><button type="button" class="btn-primary sm" data-act="signup">회원가입</button>';
   loadJoined().then(() => { if (currentKeys) loadPosts(currentKeys); });
 });
