@@ -6,6 +6,7 @@ body.pf { height: auto; min-height: 100%; }
 .pf-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pf-actions .user-box { margin: 0; }
 .locked { display: grid; place-items: center; padding: 80px 16px; }
+.locked[hidden] { display: none; }
 .locked .gate { background: var(--panel); padding: 28px 32px; }
 
 .pf-main { max-width: 1080px; margin: 0 auto; padding: 20px 20px 60px; }

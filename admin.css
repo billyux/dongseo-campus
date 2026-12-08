@@ -6,6 +6,7 @@ body.admin { height: auto; min-height: 100%; }
 .admin-actions { display: flex; align-items: center; gap: 8px; }
 .admin-actions .user-box { margin: 0; }
 .locked { display: grid; place-items: center; padding: 80px 16px; }
+.locked[hidden] { display: none; }
 .locked .gate { background: var(--panel); padding: 28px 32px; }
 
 .admin-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr); gap: 16px; padding: 16px 20px; align-items: start; }
