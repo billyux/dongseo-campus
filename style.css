@@ -260,3 +260,11 @@ h1 { font-size: 1.08rem; margin: 0; }
 }
 .join:hover { background: var(--accent-soft); }
 .join.done { border-color: #2f9e44; color: #69db7c; background: rgba(47, 158, 68, .1); }
+.local-note {
+  position: fixed; right: 14px; bottom: 14px; z-index: 40; background: rgba(14, 16, 21, .95); color: var(--muted);
+  border: 1px solid rgba(255, 138, 31, .4); border-radius: 8px; padding: 7px 8px 7px 12px; font-size: .76rem;
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 28px);
+}
+.local-note b { color: var(--accent-hi); }
+.local-note button { border: 0; background: none; color: var(--muted); font-size: 1rem; padding: 0 4px; }
+@media print { .local-note { display: none; } }

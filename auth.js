@@ -7,7 +7,25 @@ const listeners = [];
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// 서버(server.py)가 있으면 서버로, 없으면(GitHub Pages·Vercel 같은 정적 호스팅) 브라우저 안 모드로
+let backend = null;
+async function detectMode() {
+  try {
+    const r = await fetch('/api/me', { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    backend = r.ok && (r.headers.get('content-type') || '').includes('json') ? 'server' : 'local';
+  } catch (e) { backend = 'local'; }
+  if (backend === 'local') showLocalNote();
+  return backend;
+}
+let backendReady = null;
+export const isLocalMode = () => backend === 'local';
+
 export async function api(path, opts = {}) {
+  await (backendReady ||= detectMode());
+  if (backend === 'local') {
+    const { localApi } = await import('./localapi.js');
+    return localApi(path, { method: opts.method || (opts.body ? 'POST' : 'GET'), body: opts.body, token });
+  }
   const res = await fetch(path, {
     method: opts.method || (opts.body ? 'POST' : 'GET'),
     headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
@@ -19,6 +37,14 @@ export async function api(path, opts = {}) {
   return data;
 }
 
+function showLocalNote() {
+  const el = document.createElement('div');
+  el.className = 'local-note';
+  el.innerHTML = '온라인 데모 · 회원가입·포트폴리오는 <b>이 브라우저</b>에만 저장돼요 <button type="button" aria-label="닫기">×</button>';
+  el.querySelector('button').onclick = () => el.remove();
+  document.body.appendChild(el);
+}
+
 export const getUser = () => user;
 export function onUser(fn) { listeners.push(fn); fn(user); }
 function setUser(u, t) {
@@ -28,6 +54,7 @@ function setUser(u, t) {
 }
 
 export async function loadUser() {
+  await (backendReady ||= detectMode());
   if (!token) return setUser(null);
   try { setUser((await api('/api/me')).user); } catch (e) { setUser(null); }
   if (!user) setUser(null, null);

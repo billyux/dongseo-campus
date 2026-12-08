@@ -2,7 +2,13 @@
 
 검은 바탕 + 주황 외곽선 3D 캠퍼스 지도, 건물 클릭 시 층별 안내 + 건물별 소식(공지 · 공모전 · 광고 · 일정) + 회원가입 / 관리자 페이지.
 
-## 실행
+## 온라인 (서버 없이)
+Vercel · GitHub Pages 같은 정적 호스팅에 올리면 서버 없이 돌아감.
+- 지도 · 층 안내 · 공모전/활동 게시물: 그대로 보임 (게시물은 `data/posts.json`)
+- 회원가입 · 로그인 · 포트폴리오 · 관리자 글쓰기: 각자 **브라우저에만** 저장 (사람끼리 공유 안 됨)
+- 게시물 갱신: `python import_notices.py` → `python export_static.py` → commit · push
+
+## 실행 (내 PC, 서버 모드)
 `실행.bat` 더블클릭 (또는 `python server.py`) → http://localhost:8123/
 
 - 관리자 페이지: 지도 왼쪽 위 **관리자** 버튼 또는 http://localhost:8123/admin.html
