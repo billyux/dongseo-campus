@@ -16,6 +16,7 @@
 | `index.html`, `app.js` | 3D 지도 (Three.js) · 건물 클릭 시 소식/일정/강의/편의시설 |
 | `admin.html`, `admin.js` | 관리자: 건물 클릭 → 게시물 올리기/삭제 |
 | `auth.js` | 로그인 · 회원가입 창 |
+| `import_notices.py` | 동서대 홈페이지 게시판에서 공모전·활동 글을 가져와 건물별로 넣기 (`python import_notices.py`) |
 | `facilities.js` | 편의시설 (학교 홈페이지 기준) |
 | `floors.js` | 건물별 층 안내 (학교 홈페이지 캠퍼스맵 기준) |
 | `academic.js` | 강의 예시 데이터 (현재 화면에서는 안 씀) |

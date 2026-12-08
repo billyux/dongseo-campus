@@ -2,7 +2,7 @@ import { api, onUser, loadUser, logout, openAuth, esc } from './auth.js';
 
 const $ = (id) => document.getElementById(id);
 const ALL = '전체';
-const TYPE_COLOR = { 공지: '#0b4ea2', 공모전: '#d9480f', 광고: '#2b8a3e', 일정: '#7048e8' };
+const TYPE_COLOR = { 공지: '#4dabf7', 공모전: '#ff8a1f', 활동: '#ffd43b', 광고: '#51cf66', 일정: '#b197fc' };
 const bkey = (name) => (name || '').replace(/ [동서]관$/, '');
 const today = new Date().toISOString().slice(0, 10);
 let selected = null;

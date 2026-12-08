@@ -390,7 +390,7 @@ function showDetail(html) {
 }
 
 let currentKeys = null;
-const TYPE_COLOR = { 공지: '#4dabf7', 공모전: '#ff8a1f', 광고: '#51cf66', 일정: '#b197fc' };
+const TYPE_COLOR = { 공지: '#4dabf7', 공모전: '#ff8a1f', 활동: '#ffd43b', 광고: '#51cf66', 일정: '#b197fc' };
 const fmtDate = (d) => d ? d.slice(5).replace('-', '.') : '';
 const period = (p) => p.start ? (p.end && p.end !== p.start ? `${fmtDate(p.start)} ~ ${fmtDate(p.end)}` : fmtDate(p.start)) : '';
 const today = new Date().toISOString().slice(0, 10);
@@ -402,9 +402,10 @@ function postHTML(p) {
     <div class="post-top"><span class="post-tag" style="--c:${TYPE_COLOR[p.type]}">${esc(p.type)}</span>
       ${p.building === '전체' ? '<span class="post-all">전체</span>' : ''}
       <span class="post-date">${period(p)}${ended ? ' · 마감' : ''}</span></div>
+    ${p.author === 'dongseo.ac.kr' ? '<span class="post-src">동서대 홈페이지</span>' : ''}
     <h3 class="post-title">${esc(p.title)}</h3>
     ${p.body ? `<p class="post-body">${esc(p.body)}</p>` : ''}
-    ${p.link ? `<a class="post-link" href="${esc(p.link)}" target="_blank" rel="noopener">자세히 보기 ↗</a>` : ''}
+    ${p.link ? `<a class="post-link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.author === 'dongseo.ac.kr' ? '원문 보기' : '자세히 보기'} ↗</a>` : ''}
   </article>`;
 }
 async function loadPosts(keys) {
@@ -424,7 +425,13 @@ async function loadPosts(keys) {
     const all = [...new Map(lists.flatMap((l) => l.posts).map((p) => [p.id, p])).values()];
     const n = all.filter((p) => p.type !== '일정');
     const sc = all.filter((p) => p.type === '일정').sort((a, b) => (a.start || '9').localeCompare(b.start || '9'));
-    news.innerHTML = n.length ? n.map(postHTML).join('') : '<p class="meta">아직 올라온 소식이 없습니다.</p>';
+    // 이 건물 글 먼저, 그다음 캠퍼스 전체 글. 각각 진행 중인 것 → 마감된 것 순
+    const rank = (p) => (p.end && p.end < today ? 1 : 0);
+    const sortP = (a, b) => rank(a) - rank(b) || b.created - a.created;
+    const own = n.filter((p) => p.building !== '전체').sort(sortP);
+    const wide = n.filter((p) => p.building === '전체').sort(sortP);
+    news.innerHTML = (own.length ? `<div class="news-head">이 건물 · ${own.length}</div>${own.map(postHTML).join('')}` : '<p class="meta">이 건물에서 열리는 공모전·활동이 아직 없습니다.</p>')
+      + (wide.length ? `<div class="news-head">캠퍼스 전체 · ${wide.length}</div>${wide.map(postHTML).join('')}` : '');
     sched.innerHTML = sc.length ? sc.map((p) => `<div class="cal${p.end && p.end < today ? ' ended' : ''}"><span class="cal-date">${period(p)}</span><span>${esc(p.title)}${p.building === '전체' ? '' : ` <span class="post-all">${esc(p.building)}</span>`}</span></div>`).join('') : '<p class="meta">등록된 일정이 없습니다.</p>';
     $('detail').querySelector('[data-count="news"]').textContent = n.length;
     $('detail').querySelector('[data-count="sched"]').textContent = sc.length;

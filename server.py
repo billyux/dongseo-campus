@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DB_DIR = ROOT / 'db'
 UPLOADS = ROOT / 'uploads'
 PORT = 8123
-TYPES = ('공지', '공모전', '광고', '일정')
+TYPES = ('공지', '공모전', '활동', '광고', '일정')
 ALL = '전체'  # 모든 건물에 보이는 게시물
 MAX_IMAGE = 3 * 1024 * 1024
 
