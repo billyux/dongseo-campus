@@ -23,7 +23,7 @@ export const isLocalMode = () => backend === 'local';
 export async function api(path, opts = {}) {
   await (backendReady ||= detectMode());
   if (backend === 'local') {
-    const { localApi } = await import('./localapi.js');
+    const { localApi } = await import('./localapi.js?v=20261209');
     return localApi(path, { method: opts.method || (opts.body ? 'POST' : 'GET'), body: opts.body, token });
   }
   const res = await fetch(path, {

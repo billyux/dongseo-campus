@@ -1,4 +1,4 @@
-import { api, onUser, loadUser, logout, openAuth, esc } from './auth.js';
+import { api, onUser, loadUser, logout, openAuth, esc } from './auth.js?v=20261209';
 
 const $ = (id) => document.getElementById(id);
 const ALL = '전체';
@@ -120,6 +120,8 @@ onUser((u) => {
   const ok = u && u.role === 'admin';
   $('adminMain').hidden = !ok;
   $('locked').hidden = ok;
+  $('locked').style.display = ok ? 'none' : '';
+  $('adminMain').style.display = ok ? '' : 'none';
   $('lockMsg').textContent = u ? `${u.name}님은 관리자가 아닙니다. 관리자 계정으로 로그인하세요.` : '관리자 계정으로 로그인하세요.';
   $('userBox').innerHTML = u ? `<span class="who">${esc(u.name)}님</span><button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>` : '';
   if (ok) loadCounts();

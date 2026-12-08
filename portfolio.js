@@ -1,4 +1,4 @@
-import { api, onUser, loadUser, logout, openAuth, esc } from './auth.js';
+import { api, onUser, loadUser, logout, openAuth, esc } from './auth.js?v=20261209';
 
 const $ = (id) => document.getElementById(id);
 const TYPE_COLOR = { 공지: '#4dabf7', 공모전: '#ff8a1f', 활동: '#ffd43b', 광고: '#51cf66', 봉사: '#63e6be', 자격증: '#b197fc', 기타: '#adb5bd' };
@@ -96,6 +96,8 @@ $('userBox').addEventListener('click', (e) => { if (e.target.closest('[data-act=
 onUser((u) => {
   $('pfMain').hidden = !u;
   $('locked').hidden = !!u;
+  $('locked').style.display = u ? 'none' : '';   // 로그인하면 안내 상자 숨김 (CSS 캐시와 상관없이)
+  $('pfMain').style.display = u ? '' : 'none';
   $('userBox').innerHTML = u ? `<span class="who">${esc(u.name)}님</span><button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>` : '';
   if (u) load();
 });

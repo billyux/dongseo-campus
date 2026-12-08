@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
-import { FACILITIES, CATEGORIES, BUILDING_LINKS, SOURCE } from './facilities.js';
-import { FLOORS, FLOOR_SOURCE } from './floors.js';
-import { api, onUser, loadUser, logout, openAuth, getUser } from './auth.js';
+import { FACILITIES, CATEGORIES, BUILDING_LINKS, SOURCE } from './facilities.js?v=20261209';
+import { FLOORS, FLOOR_SOURCE } from './floors.js?v=20261209';
+import { api, onUser, loadUser, logout, openAuth, getUser } from './auth.js?v=20261209';
 
 const FLOOR_H = 3.4;          // 층 높이(m) 추정치
 const DEFAULT_LEVELS = 5;     // 층수 정보가 없는 캠퍼스 건물
