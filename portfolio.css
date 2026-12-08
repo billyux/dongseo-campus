@@ -1,0 +1,76 @@
+body.pf { height: auto; min-height: 100%; }
+.pf-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.pf-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pf-actions .user-box { margin: 0; }
+.locked { display: grid; place-items: center; padding: 80px 16px; }
+.locked .gate { background: var(--panel); padding: 28px 32px; }
+
+.pf-main { max-width: 1080px; margin: 0 auto; padding: 20px 20px 60px; }
+.pf-profile {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px;
+}
+.pf-profile h2 { margin: 0; font-size: 1.5rem; }
+.pf-profile .meta { margin: 4px 0 0; }
+.pf-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 76px; text-align: center; background: var(--panel); }
+.stat b { display: block; font-size: 1.3rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { font-size: .74rem; color: var(--muted); }
+
+.pf-add { border: 1px dashed #333843; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.pf-add summary { cursor: pointer; font-weight: 700; font-size: .9rem; color: var(--accent-hi); }
+.pf-add .admin-form { margin-top: 12px; border: 0; padding-bottom: 4px; }
+.admin-form { display: flex; flex-direction: column; gap: 10px; }
+.admin-form .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.admin-form .grow { flex: 1; min-width: 140px; }
+.admin-form .btn-primary { align-self: flex-start; }
+
+.pf-cols, .pf-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 150px; gap: 16px; }
+.pf-cols { font-size: .74rem; font-weight: 700; color: var(--muted); padding: 0 14px 8px; }
+.pf-item {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px;
+  align-items: start; scroll-margin-top: 16px;
+}
+.pf-item.flash { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pf-title { font-weight: 700; font-size: .98rem; margin: 6px 0 4px; line-height: 1.4; }
+.pf-where { font-size: .78rem; color: var(--muted); }
+.pf-note textarea, .pf-note input {
+  width: 100%; font: inherit; font-size: .88rem; color: var(--text); background: var(--soft);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical;
+}
+.pf-note textarea { min-height: 76px; line-height: 1.5; }
+.pf-note input { margin-top: 6px; }
+.pf-note :is(textarea, input):focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.pf-note .print-text { display: none; }
+.saved { font-size: .72rem; color: var(--muted); margin-top: 4px; min-height: 1em; }
+.saved.ok { color: #69db7c; }
+.pf-link { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.pf-link a.btn-ghost { text-align: center; }
+.pf-link .nolink { font-size: .78rem; color: #5b6069; text-align: center; padding: 6px 0; }
+.pf-del { border: 0; background: none; color: #8d939c; font-size: .76rem; padding: 2px; }
+.pf-del:hover { color: #ff6b6b; }
+.pf-empty { text-align: center; padding: 40px 16px; border: 1px dashed #333843; border-radius: 12px; color: var(--muted); }
+.pf-empty a { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .pf-cols { display: none; }
+  .pf-item { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* 인쇄 / PDF: 흰 종이 */
+@media print {
+  :root { --panel: #fff; --text: #111; --muted: #555; --line: #ddd; --soft: #fff; --accent: #c45a00; --accent-hi: #c45a00; }
+  body.pf { background: #fff; color: #111; }
+  .pf-head .pf-actions, .pf-add, .pf-del, .saved, .locked, .pf-link .btn-ghost { display: none !important; }
+  .pf-head { border: 0; padding: 0 0 10px; }
+  .brand-mark { box-shadow: none; }
+  .pf-main { padding: 0; max-width: none; }
+  .pf-item { break-inside: avoid; border-color: #ccc; }
+  .pf-note textarea, .pf-note input { display: none; }
+  .pf-note .print-text { display: block; white-space: pre-wrap; font-size: .88rem; line-height: 1.5; }
+  .pf-link .print-url { display: block !important; font-size: .7rem; word-break: break-all; color: #333; }
+}
+.print-url { display: none; }

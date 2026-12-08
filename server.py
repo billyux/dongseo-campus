@@ -39,6 +39,11 @@ def init():
         CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL, created INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, building TEXT NOT NULL, type TEXT NOT NULL,
             title TEXT NOT NULL, body TEXT, start TEXT, end TEXT, link TEXT, image TEXT, author TEXT, created INTEGER NOT NULL);
+        -- 포트폴리오: 참여한 게시물(제목·링크 등은 글이 지워져도 남도록 복사해 둠) + 내가 한 일
+        CREATE TABLE IF NOT EXISTS portfolio (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL, post_id INTEGER,
+            title TEXT NOT NULL, type TEXT, building TEXT, start TEXT, end TEXT, link TEXT,
+            note TEXT DEFAULT '', result TEXT DEFAULT '', created INTEGER NOT NULL, updated INTEGER NOT NULL,
+            UNIQUE(user_id, post_id));
         ''')
         if not c.execute("SELECT 1 FROM users WHERE role='admin'").fetchone():
             salt, pw = hash_pw('1234')
@@ -119,6 +124,14 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     rows = c.execute('SELECT * FROM posts ORDER BY created DESC').fetchall()
             return self.send_json({'posts': [dict(r) for r in rows]})
+        if p == '/api/portfolio':
+            me = self.user()
+            if not me:
+                return self.err('로그인이 필요합니다', 401)
+            with db() as c:
+                rows = c.execute("SELECT * FROM portfolio WHERE user_id=? ORDER BY COALESCE(NULLIF(start,''), date(created,'unixepoch')) DESC, id DESC",
+                                 (me['id'],)).fetchall()
+            return self.send_json({'items': [dict(r) for r in rows], 'user': me})
         if p == '/api/counts':
             with db() as c:
                 rows = c.execute('SELECT building, COUNT(*) n FROM posts GROUP BY building').fetchall()
@@ -169,6 +182,41 @@ class Handler(SimpleHTTPRequestHandler):
                 salt, h = hash_pw(d['new'])
                 c.execute('UPDATE users SET salt=?, pw=? WHERE id=?', (salt, h, me['id']))
             return self.send_json({'ok': True})
+        if p == '/api/portfolio':
+            me = self.user()
+            if not me:
+                return self.err('로그인이 필요합니다', 401)
+            now = int(time.time())
+            with db() as c:
+                if d.get('post_id'):  # 게시물에서 '참여' 누름
+                    post = c.execute('SELECT * FROM posts WHERE id=?', (d['post_id'],)).fetchone()
+                    if not post:
+                        return self.err('없는 게시물입니다', 404)
+                    old = c.execute('SELECT id FROM portfolio WHERE user_id=? AND post_id=?', (me['id'], post['id'])).fetchone()
+                    if old:
+                        return self.send_json({'ok': True, 'id': old['id']})
+                    cur = c.execute('INSERT INTO portfolio (user_id,post_id,title,type,building,start,end,link,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                                    (me['id'], post['id'], post['title'], post['type'], post['building'], post['start'], post['end'], post['link'], now, now))
+                else:  # 직접 추가 (게시판에 없던 활동)
+                    title = (d.get('title') or '').strip()
+                    if not title:
+                        return self.err('활동 이름을 입력하세요')
+                    link = (d.get('link') or '').strip()
+                    if link and not re.match(r'https?://', link):
+                        link = 'https://' + link
+                    cur = c.execute('INSERT INTO portfolio (user_id,title,type,building,start,end,link,note,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?)',
+                                    (me['id'], title[:100], (d.get('type') or '활동')[:10], (d.get('building') or '')[:30], d.get('start') or '', d.get('end') or '',
+                                     link[:300], (d.get('note') or '')[:3000], now, now))
+            return self.send_json({'ok': True, 'id': cur.lastrowid})
+        m = re.fullmatch(r'/api/portfolio/(\d+)', p)
+        if m:  # 내가 한 일 / 결과 저장
+            me = self.user()
+            if not me:
+                return self.err('로그인이 필요합니다', 401)
+            with db() as c:
+                n = c.execute('UPDATE portfolio SET note=?, result=?, updated=? WHERE id=? AND user_id=?',
+                              ((d.get('note') or '')[:3000], (d.get('result') or '')[:200], int(time.time()), m.group(1), me['id'])).rowcount
+            return self.send_json({'ok': True}) if n else self.err('없는 항목입니다', 404)
         if p == '/api/posts':
             me = self.user()
             if not me or me['role'] != 'admin':
@@ -198,6 +246,14 @@ class Handler(SimpleHTTPRequestHandler):
         return self.err('not found', 404)
 
     def do_DELETE(self):
+        pm = re.fullmatch(r'/api/portfolio/(\d+)', urlparse(self.path).path)
+        if pm:
+            me = self.user()
+            if not me:
+                return self.err('로그인이 필요합니다', 401)
+            with db() as c:
+                c.execute('DELETE FROM portfolio WHERE id=? AND user_id=?', (pm.group(1), me['id']))
+            return self.send_json({'ok': True})
         m = re.fullmatch(r'/api/posts/(\d+)', urlparse(self.path).path)
         if not m:
             return self.err('not found', 404)

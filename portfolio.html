@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내 포트폴리오</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body class="pf">
+  <header class="pf-head">
+    <div class="brand">
+      <span class="brand-mark">DSU</span>
+      <div>
+        <h1>내 포트폴리오</h1>
+        <p class="sub">참여한 공모전 · 활동을 모으고, 내가 한 일을 적어두세요</p>
+      </div>
+    </div>
+    <div class="pf-actions">
+      <a class="btn-ghost sm" href="./">← 지도로</a>
+      <button type="button" class="btn-ghost sm" id="printBtn">PDF로 저장 / 인쇄</button>
+      <div id="userBox" class="user-box"></div>
+    </div>
+  </header>
+
+  <div id="locked" class="locked" hidden>
+    <div class="gate">
+      <p>포트폴리오는 로그인하면 볼 수 있어요.</p>
+      <button type="button" class="btn-primary" data-auth="login">로그인</button>
+      <button type="button" class="btn-ghost" data-auth="signup">회원가입</button>
+    </div>
+  </div>
+
+  <main id="pfMain" class="pf-main" hidden>
+    <section class="pf-profile">
+      <div>
+        <h2 id="pfName"></h2>
+        <p class="meta" id="pfDept"></p>
+      </div>
+      <div class="pf-stats" id="pfStats"></div>
+    </section>
+
+    <details class="pf-add" id="addBox">
+      <summary>+ 직접 추가 <span class="opt">(지도에 없는 활동)</span></summary>
+      <form id="addForm" class="admin-form">
+        <div class="row">
+          <label>종류
+            <select name="type"><option>공모전</option><option>활동</option><option>봉사</option><option>자격증</option><option>기타</option></select>
+          </label>
+          <label class="grow">활동 이름<input name="title" maxlength="100" required placeholder="예: 부산 청년 창업 아이디어 공모전"></label>
+        </div>
+        <div class="row">
+          <label class="grow">시작일<input name="start" type="date"></label>
+          <label class="grow">종료일<input name="end" type="date"></label>
+          <label class="grow">공모 링크<input name="link" placeholder="https://..."></label>
+        </div>
+        <p class="auth-err" id="addErr" role="alert"></p>
+        <button type="submit" class="btn-primary">추가</button>
+      </form>
+    </details>
+
+    <div class="pf-cols" aria-hidden="true">
+      <span>참여한 활동</span><span>내가 한 일</span><span>공모 링크</span>
+    </div>
+    <div id="pfList"></div>
+  </main>
+
+  <script type="module" src="portfolio.js"></script>
+</body>
+</html>

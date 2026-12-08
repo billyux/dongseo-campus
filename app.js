@@ -390,6 +390,7 @@ function showDetail(html) {
 }
 
 let currentKeys = null;
+let joined = new Set(); // 포트폴리오에 넣은 게시물 id
 const TYPE_COLOR = { 공지: '#4dabf7', 공모전: '#ff8a1f', 활동: '#ffd43b', 광고: '#51cf66', 일정: '#b197fc' };
 const fmtDate = (d) => d ? d.slice(5).replace('-', '.') : '';
 const period = (p) => p.start ? (p.end && p.end !== p.start ? `${fmtDate(p.start)} ~ ${fmtDate(p.end)}` : fmtDate(p.start)) : '';
@@ -405,7 +406,12 @@ function postHTML(p) {
     ${p.author === 'dongseo.ac.kr' ? '<span class="post-src">동서대 홈페이지</span>' : ''}
     <h3 class="post-title">${esc(p.title)}</h3>
     ${p.body ? `<p class="post-body">${esc(p.body)}</p>` : ''}
-    ${p.link ? `<a class="post-link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.author === 'dongseo.ac.kr' ? '원문 보기' : '자세히 보기'} ↗</a>` : ''}
+    <div class="post-actions">
+      ${p.link ? `<a class="post-link" href="${esc(p.link)}" target="_blank" rel="noopener">${p.author === 'dongseo.ac.kr' ? '원문 보기' : '자세히 보기'} ↗</a>` : '<span></span>'}
+      ${p.type === '일정' ? '' : joined.has(p.id)
+        ? `<a class="join done" href="portfolio.html#p${p.id}" title="포트폴리오에서 보기">✓ 참여함 · 포트폴리오</a>`
+        : `<button type="button" class="join" data-join="${p.id}">+ 참여</button>`}
+    </div>
   </article>`;
 }
 async function loadPosts(keys) {
@@ -438,6 +444,27 @@ async function loadPosts(keys) {
   } catch (e) {
     news.innerHTML = `<p class="meta">게시물을 불러오지 못했습니다: ${esc(e.message)}<br>지도를 <b>실행.bat</b>으로 열었는지 확인하세요.</p>`;
   }
+}
+
+async function joinPost(id, btn) {
+  btn.disabled = true;
+  try {
+    await api('/api/portfolio', { body: { post_id: id } });
+    joined.add(id);
+    const a = document.createElement('a');
+    a.className = 'join done';
+    a.href = `portfolio.html#p${id}`;
+    a.textContent = '✓ 참여함 · 포트폴리오';
+    btn.replaceWith(a);
+  } catch (e) {
+    btn.disabled = false;
+    alert(e.message);
+  }
+}
+async function loadJoined() {
+  joined = new Set();
+  if (!getUser()) return;
+  try { joined = new Set((await api('/api/portfolio')).items.map((x) => x.post_id).filter(Boolean)); } catch (e) {}
 }
 
 function floorOrder(floor) {
@@ -530,6 +557,8 @@ $('detail').addEventListener('click', (e) => {
   if (e.target.closest('a')) return;
   const ab = e.target.closest('[data-auth]');
   if (ab) { openAuth(ab.dataset.auth); return; }
+  const jb = e.target.closest('[data-join]');
+  if (jb) { joinPost(Number(jb.dataset.join), jb); return; }
   const tb = e.target.closest('.acad-tabs button');
   if (tb) { switchTab(tb.dataset.tab); return; }
   const row = e.target.closest('.frow');
@@ -654,9 +683,9 @@ $('loading').classList.add('done');
 onUser((u) => {
   const box = $('userBox');
   box.innerHTML = u
-    ? `<span class="who">${esc(u.name)}님</span><a class="btn-ghost sm" href="admin.html">관리자</a><button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>`
+    ? `<span class="who">${esc(u.name)}님</span><a class="btn-primary sm" href="portfolio.html">포트폴리오</a><a class="btn-ghost sm" href="admin.html">관리자</a><button type="button" class="btn-ghost sm" data-act="logout">로그아웃</button>`
     : '<a class="btn-ghost sm" href="admin.html">관리자</a><button type="button" class="btn-ghost sm" data-act="login">로그인</button><button type="button" class="btn-primary sm" data-act="signup">회원가입</button>';
-  if (currentKeys) loadPosts(currentKeys);
+  loadJoined().then(() => { if (currentKeys) loadPosts(currentKeys); });
 });
 $('userBox').addEventListener('click', (e) => {
   const b = e.target.closest('[data-act]');

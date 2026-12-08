@@ -15,6 +15,7 @@
 | `server.py` | 서버 (정적 파일, 회원가입/로그인, 게시물 API, SQLite) |
 | `index.html`, `app.js` | 3D 지도 (Three.js) · 건물 클릭 시 소식/일정/강의/편의시설 |
 | `admin.html`, `admin.js` | 관리자: 건물 클릭 → 게시물 올리기/삭제 |
+| `portfolio.html`, `portfolio.js` | 내 포트폴리오: 참여한 공모전·활동 + 내가 한 일 + 공모 링크, PDF 저장 |
 | `auth.js` | 로그인 · 회원가입 창 |
 | `import_notices.py` | 동서대 홈페이지 게시판에서 공모전·활동 글을 가져와 건물별로 넣기 (`python import_notices.py`) |
 | `facilities.js` | 편의시설 (학교 홈페이지 기준) |
